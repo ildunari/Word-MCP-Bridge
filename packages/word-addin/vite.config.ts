@@ -17,38 +17,42 @@ async function getHttpsOptions() {
   }
 }
 
-export default defineConfig(async () => ({
-  root: "src",
-  publicDir: "../public",
-  build: {
-    outDir: "../dist",
-    emptyOutDir: true,
-    sourcemap: true,
-    rollupOptions: {
-      input: {
-        taskpane: path.resolve(__dirname, "src/taskpane.html"),
+export default defineConfig(async ({ command }) => {
+  const https = command === "serve" ? await getHttpsOptions() : undefined;
+
+  return {
+    root: "src",
+    publicDir: "../public",
+    build: {
+      outDir: "../dist",
+      emptyOutDir: true,
+      sourcemap: true,
+      rollupOptions: {
+        input: {
+          taskpane: path.resolve(__dirname, "src/taskpane.html"),
+        },
       },
     },
-  },
-  define: {
-    __APP_VERSION__: JSON.stringify("0.0.1"),
-  },
-  plugins: [
-    svelte(),
-    viteStaticCopy({
-      targets: [
-        {
-          src: "../manifest*.xml",
-          dest: ".",
-        },
-      ],
-    }),
-  ],
-  server: {
-    https: await getHttpsOptions(),
-    port: 3013,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
+    define: {
+      __APP_VERSION__: JSON.stringify("0.0.1"),
     },
-  },
-}));
+    plugins: [
+      svelte(),
+      viteStaticCopy({
+        targets: [
+          {
+            src: "../manifest*.xml",
+            dest: ".",
+          },
+        ],
+      }),
+    ],
+    server: {
+      https,
+      port: 3013,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+      },
+    },
+  };
+});

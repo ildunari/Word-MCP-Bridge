@@ -236,7 +236,11 @@ func wordApplication() -> NSRunningApplication? {
 }
 
 func activateWord(_ app: NSRunningApplication) {
-    app.activate(options: [.activateIgnoringOtherApps])
+    if #available(macOS 14.0, *) {
+        NSApplication.shared.activate()
+    } else {
+        app.activate(options: [.activateIgnoringOtherApps])
+    }
     usleep(400_000)
 }
 

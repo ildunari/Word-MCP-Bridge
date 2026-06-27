@@ -9,6 +9,7 @@ final class BridgeModelsTests: XCTestCase {
         bundledNodeURL: URL(fileURLWithPath: "/tmp/node"),
         certificateURL: URL(fileURLWithPath: "/tmp/localhost.crt"),
         keyURL: URL(fileURLWithPath: "/tmp/localhost.key"),
+        certificateExpirationDate: Date(timeIntervalSinceNow: 86400),
         accessibilityTrusted: true
     )
 
@@ -122,6 +123,7 @@ final class BridgeModelsTests: XCTestCase {
                 bundledNodeURL: URL(fileURLWithPath: "/tmp/node"),
                 certificateURL: nil,
                 keyURL: nil,
+                certificateExpirationDate: nil,
                 accessibilityTrusted: true
             )
         )
@@ -156,6 +158,7 @@ final class BridgeModelsTests: XCTestCase {
                 bundledNodeURL: URL(fileURLWithPath: "/tmp/node"),
                 certificateURL: URL(fileURLWithPath: "/tmp/localhost.crt"),
                 keyURL: URL(fileURLWithPath: "/tmp/localhost.key"),
+                certificateExpirationDate: Date(timeIntervalSinceNow: 86400),
                 accessibilityTrusted: false
             )
         )

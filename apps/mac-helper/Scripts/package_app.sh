@@ -15,6 +15,17 @@ metadata_value() {
     "$METADATA_FILE" "$1"
 }
 
+npm_clean_env() {
+  env \
+    -u npm_config_npm_globalconfig \
+    -u npm_config_verify_deps_before_run \
+    -u npm_config__jsr_registry \
+    -u NPM_CONFIG_NPM_GLOBALCONFIG \
+    -u NPM_CONFIG_VERIFY_DEPS_BEFORE_RUN \
+    -u NPM_CONFIG__JSR_REGISTRY \
+    npm "$@"
+}
+
 APP_NAME="${WORD_MCP_BRIDGE_APP_NAME:-$(metadata_value appName)}.app"
 BUNDLE_ID="${WORD_MCP_BRIDGE_BUNDLE_ID:-$(metadata_value bundleIdentifier)}"
 APP_VERSION="${WORD_MCP_BRIDGE_APP_VERSION:-$(metadata_value version)}"
@@ -114,14 +125,14 @@ chmod +x "$RUNTIME_NODE_BIN_DIR/node"
 
 (
   cd "$REPO_ROOT/packages/bridge"
-  npm pack --pack-destination "$BRIDGE_PACK_DIR" >/dev/null
+  npm_clean_env pack --pack-destination "$BRIDGE_PACK_DIR" >/dev/null
 )
 BRIDGE_PACKAGE_TGZ="$(find "$BRIDGE_PACK_DIR" -maxdepth 1 -name '*.tgz' | head -n 1)"
 if [[ -z "$BRIDGE_PACKAGE_TGZ" ]]; then
   echo "Could not create packaged bridge tarball." >&2
   exit 1
 fi
-npm install --omit=dev --ignore-scripts --prefix "$RUNTIME_BRIDGE_DIR" "$BRIDGE_PACKAGE_TGZ" >/dev/null
+npm_clean_env install --omit=dev --ignore-scripts --prefix "$RUNTIME_BRIDGE_DIR" "$BRIDGE_PACKAGE_TGZ" >/dev/null
 
 cat > "$RUNTIME_BIN_DIR/office-bridge" <<'WRAPPER'
 #!/bin/sh

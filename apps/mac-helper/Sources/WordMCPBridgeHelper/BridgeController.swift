@@ -838,6 +838,7 @@ final class BridgeController: NSObject, ObservableObject {
             bundledNodeURL: Self.resolvedBundledNodeURL(resourcesRoot: resourcesRoot) ?? nodePath.map { URL(fileURLWithPath: $0) },
             certificateURL: certificateURLs?.certURL,
             keyURL: certificateURLs?.keyURL,
+            certificateExpirationDate: certificateURLs.flatMap { LocalhostCertificateService.certificateExpirationDate(at: $0.certURL) },
             accessibilityTrusted: AXIsProcessTrusted()
         )
     }

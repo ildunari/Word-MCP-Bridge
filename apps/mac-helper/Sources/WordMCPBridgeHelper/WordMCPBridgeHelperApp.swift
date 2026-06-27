@@ -273,7 +273,11 @@ private struct HelperMenuView: View {
 
             compactSection("Readiness") {
                 readinessLine("Word install ready", ready: controller.setupState.installReady)
-                readinessLine("Local certificate ready", ready: controller.setupState.runtimeAvailability.hasLocalhostCertificate)
+                readinessLine(
+                    "Local certificate ready",
+                    ready: controller.setupState.runtimeAvailability.hasLocalhostCertificate,
+                    summary: controller.setupState.runtimeAvailability.certificateStatusSummary
+                )
                 readinessLine("Taskpane automation ready", ready: controller.setupState.runtimeAvailability.accessibilityTrusted)
                 readinessLine("Local panel server ready", ready: controller.setupState.taskpaneServerReachable)
                 readinessLine("Bridge reachable", ready: controller.setupState.bridgeReachable)
@@ -338,9 +342,7 @@ private struct HelperMenuView: View {
                 readinessLine(
                     "Localhost certificate ready",
                     ready: controller.setupState.runtimeAvailability.hasLocalhostCertificate,
-                    summary: controller.setupState.runtimeAvailability.hasLocalhostCertificate
-                        ? "The helper has a localhost certificate ready for the packaged taskpane."
-                        : "Prepare the helper-owned localhost certificate before Word loads the side panel."
+                    summary: controller.setupState.runtimeAvailability.certificateStatusSummary
                 )
                 readinessLine(
                     "Taskpane automation ready",

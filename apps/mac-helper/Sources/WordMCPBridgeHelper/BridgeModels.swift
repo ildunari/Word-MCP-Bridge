@@ -246,6 +246,7 @@ struct HelperRuntimeAvailability {
     let bundledNodeURL: URL?
     let certificateURL: URL?
     let keyURL: URL?
+    let certificateExpirationDate: Date?
     let accessibilityTrusted: Bool
 
     static let unavailable = HelperRuntimeAvailability(
@@ -255,6 +256,7 @@ struct HelperRuntimeAvailability {
         bundledNodeURL: nil,
         certificateURL: nil,
         keyURL: nil,
+        certificateExpirationDate: nil,
         accessibilityTrusted: false
     )
 
@@ -271,7 +273,27 @@ struct HelperRuntimeAvailability {
     }
 
     var hasLocalhostCertificate: Bool {
-        certificateURL != nil && keyURL != nil
+        guard certificateURL != nil, keyURL != nil else { return false }
+        guard let certificateExpirationDate else { return true }
+        return certificateExpirationDate > Date()
+    }
+
+    var certificateStatusSummary: String {
+        guard certificateURL != nil, keyURL != nil else {
+            return "Prepare the helper-owned localhost certificate before Word loads the side panel."
+        }
+
+        guard let certificateExpirationDate else {
+            return "The helper has a localhost certificate, but its expiration date could not be read."
+        }
+
+        let formattedDate = certificateExpirationDate.formatted(
+            .dateTime.year().month(.abbreviated).day().hour().minute()
+        )
+        if certificateExpirationDate <= Date() {
+            return "The helper localhost certificate expired \(formattedDate). Restart the helper to regenerate it."
+        }
+        return "The helper localhost certificate is valid until \(formattedDate)."
     }
 }
 
