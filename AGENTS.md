@@ -29,3 +29,10 @@ Word-MCP-Bridge is a pnpm workspace monorepo with two TypeScript packages (`pack
 - **macOS helper**: `apps/mac-helper` is Swift/SwiftUI and only builds on macOS. Skip it in Linux environments.
 - **Bridge server must be running for CLI commands**: Commands like `office-bridge status`, `list`, `summary`, etc. require the bridge server to be running on port 4017.
 - **The taskpane auto-connects to the bridge**: When the Vite dev server is open in a browser while the bridge server runs, the taskpane WebSocket client connects automatically.
+
+## Housekeeping
+
+- `pnpm release:bundle` writes `release/` (`word-addin-bundle/`, `word-addin-bundle.zip`, `mac-helper/` app and zips, `INSTALL.md`). Keep only the latest bundle there; delete older bundles and leftover `*.notary.zip` files once a release is verified.
+- Delete stale build output once verified: `packages/*/dist/`, `packages/word-addin/.vite/`, `coverage/`, `*.tsbuildinfo`, and on macOS `apps/mac-helper/.build/`, `.swiftpm/`, and generated `AppIcon.iconset`/`WordMCPBridgeHelper.icns`.
+- Prune old NIH validation runs in `scripts/bridge/artifacts/` and stray Word copies or lock files in `docs/` (`* copy.docx`, `~$*.docx`); keep `NIH_Biocoating_CraftV6 source-of-truth.docx` and only the working copies a current scenario in `docs/nih-validation-scenarios.md` uses.
+- When commands, ports, packaging, or setup change, update `README.md`, `apps/mac-helper/INSTALL.md` and `SETUP-GUIDE.md`, `docs/nih-validation-scenarios.md`, and this file (including the test counts and pre-existing error notes above) in the same change.
